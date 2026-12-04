@@ -13,6 +13,7 @@ export interface QueryParams {
   from?: string;
   to?: string;
   'var-host'?: string;
+  'var-type'?: string;
   search?: string;
   queryID?: string;
   tz?: string;
@@ -78,10 +79,11 @@ export abstract class CoreComponent implements OnDestroy {
   }
 
   parseParams() {
-    this.isAllSelected = this.queryParams['var-host']?.split(',').includes('All');
+    const hosts = this.queryParams['var-host']?.split(',');
+    this.isAllSelected = hosts?.includes('All');
     this.isQueryDataAbsent = (!this.dbServers?.length) && (!this.isAllSelected) && (!this.isNotExistSelected);
     try {
-      this.dbServers = this.queryParams['var-host']?.split(',').map(host => this.dbServerMap[host]);
+      this.dbServers = this.queryParams['var-type'] ? this.instanceService.dbServers.filter(s => hosts?.includes(s.Name) && this.queryParams['var-type'].toLowerCase().includes(s.Subsystem?.toLowerCase())) : this.queryParams['var-host']?.split(',').map(host => this.dbServerMap[host]);
       this.dbServer = this.dbServers[0];
     } catch (err) {
       if (this.queryParams.hasOwnProperty('var-host')) {
