@@ -78,7 +78,6 @@ export class SettingsComponent extends CoreComponent {
 
   checkRDS() {
     this.isRDS = this.rdsService.rdsInstances && this.rdsService.rdsInstances.some(rdsInstance => rdsInstance.agent.qan_db_instance_uuid === this.dbServer.UUID)
-    console.log(this.dbServer.UUID, this.isRDS);
   }
 
   /**

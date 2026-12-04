@@ -56,6 +56,7 @@ export class QueryProfileComponent extends CoreComponent {
         // only if host, from and to are diffrent from prev router - load queries.
         if (!this.previousQueryParams ||
             this.previousQueryParams['var-host'] !== this.queryParams['var-host'] ||
+            this.previousQueryParams['var-type'] !== this.queryParams['var-type'] ||
             this.previousQueryParams.from !== this.queryParams.from ||
             this.previousQueryParams.to !== this.queryParams.to ||
             this.previousQueryParams.search !== this.queryParams.search ||
